@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.Airports;
 using AirlineTicketSystem.Application.UseCases.Airport;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/aeropuertos")]
+[SwaggerTag("Aeropuertos")]
 public sealed class AirportsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class AirportsController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de aeropuertos")]
     [ProducesResponseType(typeof(IReadOnlyList<AirportDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<AirportDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class AirportsController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<AirportDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener aeropuertos por ID")]
     [ProducesResponseType(typeof(AirportDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AirportDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class AirportsController : ControllerBase
         return Ok(_mapper.Map<AirportDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en aeropuertos")]
     [ProducesResponseType(typeof(AirportDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<AirportDto>> Create(CreateAirportRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class AirportsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<AirportDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en aeropuertos")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class AirportsController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en aeropuertos")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class AirportsController : ControllerBase
         return NoContent();
     }
 }
+
+

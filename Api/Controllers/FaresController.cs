@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.Fares;
 using AirlineTicketSystem.Application.UseCases.Fare;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/tarifas")]
+[SwaggerTag("Tarifas")]
 public sealed class FaresController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class FaresController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de tarifas")]
     [ProducesResponseType(typeof(IReadOnlyList<FareDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<FareDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class FaresController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<FareDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener tarifas por ID")]
     [ProducesResponseType(typeof(FareDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<FareDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class FaresController : ControllerBase
         return Ok(_mapper.Map<FareDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en tarifas")]
     [ProducesResponseType(typeof(FareDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<FareDto>> Create(CreateFareRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class FaresController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<FareDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en tarifas")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class FaresController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en tarifas")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class FaresController : ControllerBase
         return NoContent();
     }
 }
+
+

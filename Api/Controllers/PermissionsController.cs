@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.Permissions;
 using AirlineTicketSystem.Application.UseCases.Permission;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/permisos")]
+[SwaggerTag("Permisos")]
 public sealed class PermissionsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class PermissionsController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de permisos")]
     [ProducesResponseType(typeof(IReadOnlyList<PermissionDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<PermissionDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class PermissionsController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<PermissionDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener permisos por ID")]
     [ProducesResponseType(typeof(PermissionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PermissionDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class PermissionsController : ControllerBase
         return Ok(_mapper.Map<PermissionDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en permisos")]
     [ProducesResponseType(typeof(PermissionDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<PermissionDto>> Create(CreatePermissionRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class PermissionsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<PermissionDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en permisos")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class PermissionsController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en permisos")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class PermissionsController : ControllerBase
         return NoContent();
     }
 }
+
+

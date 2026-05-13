@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.ReservationPassengers;
 using AirlineTicketSystem.Application.UseCases.ReservationPassenger;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/pasajeros-reserva")]
+[SwaggerTag("Pasajeros de Reserva")]
 public sealed class ReservationPassengersController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class ReservationPassengersController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de pasajeros-reserva")]
     [ProducesResponseType(typeof(IReadOnlyList<ReservationPassengerDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ReservationPassengerDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class ReservationPassengersController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<ReservationPassengerDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener pasajeros-reserva por ID")]
     [ProducesResponseType(typeof(ReservationPassengerDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ReservationPassengerDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class ReservationPassengersController : ControllerBase
         return Ok(_mapper.Map<ReservationPassengerDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en pasajeros-reserva")]
     [ProducesResponseType(typeof(ReservationPassengerDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<ReservationPassengerDto>> Create(CreateReservationPassengerRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class ReservationPassengersController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<ReservationPassengerDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en pasajeros-reserva")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class ReservationPassengersController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en pasajeros-reserva")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class ReservationPassengersController : ControllerBase
         return NoContent();
     }
 }
+
+

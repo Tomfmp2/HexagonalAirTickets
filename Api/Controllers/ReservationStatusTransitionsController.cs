@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.ReservationStatusTransitions;
 using AirlineTicketSystem.Application.UseCases.ReservationStatusTransition;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/transiciones-estado-reserva")]
+[SwaggerTag("Transiciones de Estado de Reserva")]
 public sealed class ReservationStatusTransitionsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class ReservationStatusTransitionsController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de transiciones-estado-reserva")]
     [ProducesResponseType(typeof(IReadOnlyList<ReservationStatusTransitionDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ReservationStatusTransitionDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class ReservationStatusTransitionsController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<ReservationStatusTransitionDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener transiciones-estado-reserva por ID")]
     [ProducesResponseType(typeof(ReservationStatusTransitionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ReservationStatusTransitionDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class ReservationStatusTransitionsController : ControllerBase
         return Ok(_mapper.Map<ReservationStatusTransitionDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en transiciones-estado-reserva")]
     [ProducesResponseType(typeof(ReservationStatusTransitionDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<ReservationStatusTransitionDto>> Create(CreateReservationStatusTransitionRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class ReservationStatusTransitionsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<ReservationStatusTransitionDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en transiciones-estado-reserva")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class ReservationStatusTransitionsController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en transiciones-estado-reserva")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class ReservationStatusTransitionsController : ControllerBase
         return NoContent();
     }
 }
+
+

@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.Continents;
 using AirlineTicketSystem.Application.UseCases.Continent;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/continentes")]
+[SwaggerTag("Continentes")]
 public sealed class ContinentsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class ContinentsController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de continentes")]
     [ProducesResponseType(typeof(IReadOnlyList<ContinentDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ContinentDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class ContinentsController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<ContinentDto>>(continents));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener continentes por ID")]
     [ProducesResponseType(typeof(ContinentDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ContinentDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class ContinentsController : ControllerBase
         return Ok(_mapper.Map<ContinentDto>(continent));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en continentes")]
     [ProducesResponseType(typeof(ContinentDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<ContinentDto>> Create(
@@ -52,7 +54,7 @@ public sealed class ContinentsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<ContinentDto>(continent));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en continentes")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -68,7 +70,7 @@ public sealed class ContinentsController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en continentes")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -78,3 +80,5 @@ public sealed class ContinentsController : ControllerBase
         return NoContent();
     }
 }
+
+

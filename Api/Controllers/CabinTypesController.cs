@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.CabinTypes;
 using AirlineTicketSystem.Application.UseCases.CabinType;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/tipos-cabina")]
+[SwaggerTag("Tipos de Cabina")]
 public sealed class CabinTypesController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class CabinTypesController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de tipos-cabina")]
     [ProducesResponseType(typeof(IReadOnlyList<CabinTypeDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<CabinTypeDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class CabinTypesController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<CabinTypeDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener tipos-cabina por ID")]
     [ProducesResponseType(typeof(CabinTypeDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<CabinTypeDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class CabinTypesController : ControllerBase
         return Ok(_mapper.Map<CabinTypeDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en tipos-cabina")]
     [ProducesResponseType(typeof(CabinTypeDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<CabinTypeDto>> Create(CreateCabinTypeRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class CabinTypesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<CabinTypeDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en tipos-cabina")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class CabinTypesController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en tipos-cabina")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class CabinTypesController : ControllerBase
         return NoContent();
     }
 }
+
+

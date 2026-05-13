@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.FlightStatusTransitions;
 using AirlineTicketSystem.Application.UseCases.FlightStatusTransition;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/transiciones-estado-vuelo")]
+[SwaggerTag("Transiciones de Estado de Vuelo")]
 public sealed class FlightStatusTransitionsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class FlightStatusTransitionsController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de transiciones-estado-vuelo")]
     [ProducesResponseType(typeof(IReadOnlyList<FlightStatusTransitionDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<FlightStatusTransitionDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class FlightStatusTransitionsController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<FlightStatusTransitionDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener transiciones-estado-vuelo por ID")]
     [ProducesResponseType(typeof(FlightStatusTransitionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<FlightStatusTransitionDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class FlightStatusTransitionsController : ControllerBase
         return Ok(_mapper.Map<FlightStatusTransitionDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en transiciones-estado-vuelo")]
     [ProducesResponseType(typeof(FlightStatusTransitionDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<FlightStatusTransitionDto>> Create(CreateFlightStatusTransitionRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class FlightStatusTransitionsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<FlightStatusTransitionDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en transiciones-estado-vuelo")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class FlightStatusTransitionsController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en transiciones-estado-vuelo")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class FlightStatusTransitionsController : ControllerBase
         return NoContent();
     }
 }
+
+

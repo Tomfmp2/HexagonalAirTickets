@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.AvailabilityStatuses;
 using AirlineTicketSystem.Application.UseCases.AvailabilityStatus;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/estados-disponibilidad")]
+[SwaggerTag("Estados de Disponibilidad")]
 public sealed class AvailabilityStatusesController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class AvailabilityStatusesController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de estados-disponibilidad")]
     [ProducesResponseType(typeof(IReadOnlyList<AvailabilityStatusDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<AvailabilityStatusDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class AvailabilityStatusesController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<AvailabilityStatusDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener estados-disponibilidad por ID")]
     [ProducesResponseType(typeof(AvailabilityStatusDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AvailabilityStatusDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class AvailabilityStatusesController : ControllerBase
         return Ok(_mapper.Map<AvailabilityStatusDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en estados-disponibilidad")]
     [ProducesResponseType(typeof(AvailabilityStatusDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<AvailabilityStatusDto>> Create(CreateAvailabilityStatusRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class AvailabilityStatusesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<AvailabilityStatusDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en estados-disponibilidad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class AvailabilityStatusesController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en estados-disponibilidad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class AvailabilityStatusesController : ControllerBase
         return NoContent();
     }
 }
+
+

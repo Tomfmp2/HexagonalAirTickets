@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.RoadTypes;
 using AirlineTicketSystem.Application.UseCases.RoadType;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/tipos-via")]
+[SwaggerTag("Tipos de Via")]
 public sealed class RoadTypesController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class RoadTypesController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de tipos-via")]
     [ProducesResponseType(typeof(IReadOnlyList<RoadTypeDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<RoadTypeDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class RoadTypesController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<RoadTypeDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener tipos-via por ID")]
     [ProducesResponseType(typeof(RoadTypeDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<RoadTypeDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class RoadTypesController : ControllerBase
         return Ok(_mapper.Map<RoadTypeDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en tipos-via")]
     [ProducesResponseType(typeof(RoadTypeDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<RoadTypeDto>> Create(CreateRoadTypeRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class RoadTypesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<RoadTypeDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en tipos-via")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class RoadTypesController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en tipos-via")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class RoadTypesController : ControllerBase
         return NoContent();
     }
 }
+
+

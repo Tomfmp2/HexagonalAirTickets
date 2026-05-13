@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.RouteStops;
 using AirlineTicketSystem.Application.UseCases.RouteStop;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/paradas-ruta")]
+[SwaggerTag("Paradas de Ruta")]
 public sealed class RouteStopsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class RouteStopsController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de paradas-ruta")]
     [ProducesResponseType(typeof(IReadOnlyList<RouteStopDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<RouteStopDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class RouteStopsController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<RouteStopDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener paradas-ruta por ID")]
     [ProducesResponseType(typeof(RouteStopDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<RouteStopDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class RouteStopsController : ControllerBase
         return Ok(_mapper.Map<RouteStopDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en paradas-ruta")]
     [ProducesResponseType(typeof(RouteStopDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<RouteStopDto>> Create(CreateRouteStopRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class RouteStopsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<RouteStopDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en paradas-ruta")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class RouteStopsController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en paradas-ruta")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class RouteStopsController : ControllerBase
         return NoContent();
     }
 }
+
+

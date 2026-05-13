@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.PersonPhones;
 using AirlineTicketSystem.Application.UseCases.PersonPhone;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/telefonos-persona")]
+[SwaggerTag("Telefonos de Persona")]
 public sealed class PersonPhonesController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class PersonPhonesController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de telefonos-persona")]
     [ProducesResponseType(typeof(IReadOnlyList<PersonPhoneDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<PersonPhoneDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class PersonPhonesController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<PersonPhoneDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener telefonos-persona por ID")]
     [ProducesResponseType(typeof(PersonPhoneDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PersonPhoneDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class PersonPhonesController : ControllerBase
         return Ok(_mapper.Map<PersonPhoneDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en telefonos-persona")]
     [ProducesResponseType(typeof(PersonPhoneDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<PersonPhoneDto>> Create(CreatePersonPhoneRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class PersonPhonesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<PersonPhoneDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en telefonos-persona")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class PersonPhonesController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en telefonos-persona")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class PersonPhonesController : ControllerBase
         return NoContent();
     }
 }
+
+

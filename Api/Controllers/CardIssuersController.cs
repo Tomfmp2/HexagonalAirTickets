@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.CardIssuers;
 using AirlineTicketSystem.Application.UseCases.CardIssuer;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/emisores-tarjeta")]
+[SwaggerTag("Emisores de Tarjeta")]
 public sealed class CardIssuersController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class CardIssuersController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de emisores-tarjeta")]
     [ProducesResponseType(typeof(IReadOnlyList<CardIssuerDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<CardIssuerDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class CardIssuersController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<CardIssuerDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener emisores-tarjeta por ID")]
     [ProducesResponseType(typeof(CardIssuerDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<CardIssuerDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class CardIssuersController : ControllerBase
         return Ok(_mapper.Map<CardIssuerDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en emisores-tarjeta")]
     [ProducesResponseType(typeof(CardIssuerDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<CardIssuerDto>> Create(CreateCardIssuerRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class CardIssuersController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<CardIssuerDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en emisores-tarjeta")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class CardIssuersController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en emisores-tarjeta")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class CardIssuersController : ControllerBase
         return NoContent();
     }
 }
+
+

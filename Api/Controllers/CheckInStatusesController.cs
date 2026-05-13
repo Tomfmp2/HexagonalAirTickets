@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.CheckInStatuses;
 using AirlineTicketSystem.Application.UseCases.CheckInStatus;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/estados-checkin")]
+[SwaggerTag("Estados de Check-In")]
 public sealed class CheckInStatusesController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class CheckInStatusesController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de estados-checkin")]
     [ProducesResponseType(typeof(IReadOnlyList<CheckInStatusDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<CheckInStatusDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class CheckInStatusesController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<CheckInStatusDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener estados-checkin por ID")]
     [ProducesResponseType(typeof(CheckInStatusDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<CheckInStatusDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class CheckInStatusesController : ControllerBase
         return Ok(_mapper.Map<CheckInStatusDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en estados-checkin")]
     [ProducesResponseType(typeof(CheckInStatusDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<CheckInStatusDto>> Create(CreateCheckInStatusRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class CheckInStatusesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<CheckInStatusDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en estados-checkin")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class CheckInStatusesController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en estados-checkin")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class CheckInStatusesController : ControllerBase
         return NoContent();
     }
 }
+
+

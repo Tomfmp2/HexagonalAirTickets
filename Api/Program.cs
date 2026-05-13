@@ -9,7 +9,22 @@ builder.Logging.AddConsole();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.EnableAnnotations();
+    c.OrderActionsBy(apiDesc => {
+        var methodOrder = apiDesc.HttpMethod switch
+        {
+            "POST" => 1,
+            "GET" => 2,
+            "PUT" => 3,
+            "PATCH" => 4,
+            "DELETE" => 5,
+            _ => 6
+        };
+        return $"{apiDesc.ActionDescriptor.RouteValues["controller"]}_{methodOrder}";
+    });
+});
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);

@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.AircraftManufacturers;
 using AirlineTicketSystem.Application.UseCases.AircraftManufacturer;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/fabricantes-aeronaves")]
+[SwaggerTag("Fabricantes de Aeronaves")]
 public sealed class AircraftManufacturersController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class AircraftManufacturersController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de fabricantes-aeronaves")]
     [ProducesResponseType(typeof(IReadOnlyList<AircraftManufacturerDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<AircraftManufacturerDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class AircraftManufacturersController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<AircraftManufacturerDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener fabricantes-aeronaves por ID")]
     [ProducesResponseType(typeof(AircraftManufacturerDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AircraftManufacturerDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class AircraftManufacturersController : ControllerBase
         return Ok(_mapper.Map<AircraftManufacturerDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en fabricantes-aeronaves")]
     [ProducesResponseType(typeof(AircraftManufacturerDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<AircraftManufacturerDto>> Create(CreateAircraftManufacturerRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class AircraftManufacturersController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<AircraftManufacturerDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en fabricantes-aeronaves")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class AircraftManufacturersController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en fabricantes-aeronaves")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class AircraftManufacturersController : ControllerBase
         return NoContent();
     }
 }
+
+

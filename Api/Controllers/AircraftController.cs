@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.Aircraft;
 using AirlineTicketSystem.Application.UseCases.Aircraft;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/aeronaves")]
+[SwaggerTag("Aeronaves")]
 public sealed class AircraftController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class AircraftController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de aeronaves")]
     [ProducesResponseType(typeof(IReadOnlyList<AircraftDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<AircraftDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class AircraftController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<AircraftDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener aeronaves por ID")]
     [ProducesResponseType(typeof(AircraftDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AircraftDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class AircraftController : ControllerBase
         return Ok(_mapper.Map<AircraftDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en aeronaves")]
     [ProducesResponseType(typeof(AircraftDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<AircraftDto>> Create(CreateAircraftRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class AircraftController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<AircraftDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en aeronaves")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class AircraftController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en aeronaves")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class AircraftController : ControllerBase
         return NoContent();
     }
 }
+
+

@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.PaymentMethodTypes;
 using AirlineTicketSystem.Application.UseCases.PaymentMethodType;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/tipos-metodo-pago")]
+[SwaggerTag("Tipos de Metodo de Pago")]
 public sealed class PaymentMethodTypesController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class PaymentMethodTypesController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de tipos-metodo-pago")]
     [ProducesResponseType(typeof(IReadOnlyList<PaymentMethodTypeDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<PaymentMethodTypeDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class PaymentMethodTypesController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<PaymentMethodTypeDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener tipos-metodo-pago por ID")]
     [ProducesResponseType(typeof(PaymentMethodTypeDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PaymentMethodTypeDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class PaymentMethodTypesController : ControllerBase
         return Ok(_mapper.Map<PaymentMethodTypeDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en tipos-metodo-pago")]
     [ProducesResponseType(typeof(PaymentMethodTypeDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<PaymentMethodTypeDto>> Create(CreatePaymentMethodTypeRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class PaymentMethodTypesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<PaymentMethodTypeDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en tipos-metodo-pago")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class PaymentMethodTypesController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en tipos-metodo-pago")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class PaymentMethodTypesController : ControllerBase
         return NoContent();
     }
 }
+
+

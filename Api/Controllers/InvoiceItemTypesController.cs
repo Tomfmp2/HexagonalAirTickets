@@ -1,3 +1,4 @@
+﻿using Swashbuckle.AspNetCore.Annotations;
 using AirlineTicketSystem.Api.Dtos.InvoiceItemTypes;
 using AirlineTicketSystem.Application.UseCases.InvoiceItemType;
 using MapsterMapper;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AirlineTicketSystem.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/tipos-item-factura")]
+[SwaggerTag("Tipos de Item de Factura")]
 public sealed class InvoiceItemTypesController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +21,7 @@ public sealed class InvoiceItemTypesController : ControllerBase
         _mapper = mapper;
     }
 
-    [HttpGet]
+    [HttpGet, SwaggerOperation(Summary = "Obtener lista de tipos-item-factura")]
     [ProducesResponseType(typeof(IReadOnlyList<InvoiceItemTypeDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<InvoiceItemTypeDto>>> GetAll(CancellationToken cancellationToken)
     {
@@ -28,7 +30,7 @@ public sealed class InvoiceItemTypesController : ControllerBase
         return Ok(_mapper.Map<IReadOnlyList<InvoiceItemTypeDto>>(entities));
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), SwaggerOperation(Summary = "Obtener tipos-item-factura por ID")]
     [ProducesResponseType(typeof(InvoiceItemTypeDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<InvoiceItemTypeDto>> GetById(Guid id, CancellationToken cancellationToken)
@@ -38,7 +40,7 @@ public sealed class InvoiceItemTypesController : ControllerBase
         return Ok(_mapper.Map<InvoiceItemTypeDto>(entity));
     }
 
-    [HttpPost]
+    [HttpPost, SwaggerOperation(Summary = "Crear nuevo registro en tipos-item-factura")]
     [ProducesResponseType(typeof(InvoiceItemTypeDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<InvoiceItemTypeDto>> Create(CreateInvoiceItemTypeRequest request, CancellationToken cancellationToken)
@@ -49,7 +51,7 @@ public sealed class InvoiceItemTypesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, _mapper.Map<InvoiceItemTypeDto>(entity));
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), SwaggerOperation(Summary = "Actualizar registro en tipos-item-factura")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,7 +62,7 @@ public sealed class InvoiceItemTypesController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), SwaggerOperation(Summary = "Eliminar registro en tipos-item-factura")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
@@ -70,3 +72,5 @@ public sealed class InvoiceItemTypesController : ControllerBase
         return NoContent();
     }
 }
+
+
